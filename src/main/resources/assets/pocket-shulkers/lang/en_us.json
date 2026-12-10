@@ -1,0 +1,28 @@
+{
+  "item.pocket-shulkers.vacuum_shulker_smithing_template": "Vacuum Shulker Box",
+  "item.pocket-shulkers.filtered_vacuum_shulker_smithing_template": "Filtered Vacuum Shulker Box",
+  "item.pocket-shulkers.dispenser_shulker_smithing_template": "Dispenser Shulker Box",
+
+  "item.pocket-shulkers.smithing_template.applies_to": "Shulker Boxes",
+  "item.pocket-shulkers.smithing_template.base_slot_description": "Add any Shulker Box",
+
+  "item.pocket-shulkers.vacuum_template.ingredients": "Obsidian",
+  "item.pocket-shulkers.vacuum_template.additions_slot_description": "Add Obsidian",
+
+  "item.pocket-shulkers.filtered_vacuum_template.ingredients": "Crying Obsidian",
+  "item.pocket-shulkers.filtered_vacuum_template.additions_slot_description": "Add Crying Obsidian",
+
+  "item.pocket-shulkers.dispenser_template.ingredients": "Dispenser",
+  "item.pocket-shulkers.dispenser_template.additions_slot_description": "Add Dispenser",
+
+  "upgrade.pocket-shulkers.vacuum": "Upgrade: Vacuum",
+  "upgrade.pocket-shulkers.vacuum.desc": "Absorbs picked-up items in inventory slot order.",
+
+  "upgrade.pocket-shulkers.filtered_vacuum": "Upgrade: Filtered Vacuum",
+  "upgrade.pocket-shulkers.filtered_vacuum.desc": "Absorbs picked-up items matching contents inside.",
+
+  "upgrade.pocket-shulkers.dispenser": "Upgrade: Dispenser",
+  "upgrade.pocket-shulkers.dispenser.desc": "Auto-refills your hand when placing blocks.",
+
+  "tooltip.pocket-shulkers.right_click_open": "Right-click in inventory to open"
+}

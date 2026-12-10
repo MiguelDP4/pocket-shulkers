@@ -1,0 +1,17 @@
+{
+	"required": true,
+	"package": "com.dubois.pocketshulkers.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"ShulkerBoxRendererMixin",
+		"ShulkerBoxRenderStateMixin",
+		"ShulkerBoxSpecialRendererAccessor",
+		"SpecialModelWrapperMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

@@ -1,0 +1,7 @@
+{
+  "type": "pocket-shulkers:shulker_upgrade_smithing",
+  "template": "pocket-shulkers:vacuum_shulker_smithing_template",
+  "base": "#pocket-shulkers:shulker_boxes",
+  "addition": "minecraft:obsidian",
+  "upgrade": "vacuum"
+}

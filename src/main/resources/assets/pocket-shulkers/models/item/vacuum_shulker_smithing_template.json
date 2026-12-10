@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "pocket-shulkers:item/vacuum_shulker_smithing_template"
+  }
+}

@@ -1,0 +1,17 @@
+{
+	"required": true,
+	"package": "com.dubois.pocketshulkers.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"AbstractContainerMenuMixin",
+		"BlockItemMixin",
+		"InventoryMixin",
+		"ShulkerBoxBlockEntityMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

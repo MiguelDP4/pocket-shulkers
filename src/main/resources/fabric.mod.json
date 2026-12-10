@@ -1,0 +1,39 @@
+{
+	"schemaVersion": 1,
+	"id": "pocket-shulkers",
+	"version": "${version}",
+	"name": "Pocket Shulkers",
+	"description": "Open Shulker Boxes directly from your inventory and upgrade them at a Smithing Table with Vacuum, Filtered Vacuum, and Dispenser trims.",
+	"authors": [
+		"Miguel Dubois"
+	],
+	"contact": {
+		"homepage": "https://modrinth.com/mod/pocket-shulkers",
+		"sources": "https://github.com/MiguelDP4/pocket-shulkers",
+		"issues": "https://github.com/MiguelDP4/pocket-shulkers/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/pocket-shulkers/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.dubois.pocketshulkers.PocketShulkersMod"
+		],
+		"client": [
+			"com.dubois.pocketshulkers.client.PocketShulkersClient"
+		]
+	},
+	"mixins": [
+		"pocket-shulkers.mixins.json",
+		{
+			"config": "pocket-shulkers.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

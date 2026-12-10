@@ -1,0 +1,28 @@
+{
+  "item.pocket-shulkers.vacuum_shulker_smithing_template": "Vacuum Shulker Box",
+  "item.pocket-shulkers.filtered_vacuum_shulker_smithing_template": "Filtered Vacuum Shulker Box",
+  "item.pocket-shulkers.dispenser_shulker_smithing_template": "Dispenser Shulker Box",
+
+  "item.pocket-shulkers.smithing_template.applies_to": "Cajas de Shulker",
+  "item.pocket-shulkers.smithing_template.base_slot_description": "Agrega cualquier Caja de Shulker",
+
+  "item.pocket-shulkers.vacuum_template.ingredients": "Obsidiana",
+  "item.pocket-shulkers.vacuum_template.additions_slot_description": "Agrega Obsidiana",
+
+  "item.pocket-shulkers.filtered_vacuum_template.ingredients": "Obsidiana llorosa",
+  "item.pocket-shulkers.filtered_vacuum_template.additions_slot_description": "Agrega Obsidiana llorosa",
+
+  "item.pocket-shulkers.dispenser_template.ingredients": "Dispensador",
+  "item.pocket-shulkers.dispenser_template.additions_slot_description": "Agrega un Dispensador",
+
+  "upgrade.pocket-shulkers.vacuum": "Mejora: Vacuum",
+  "upgrade.pocket-shulkers.vacuum.desc": "Absorbe ítems recogidos siguiendo el orden del inventario.",
+
+  "upgrade.pocket-shulkers.filtered_vacuum": "Mejora: Filtered Vacuum",
+  "upgrade.pocket-shulkers.filtered_vacuum.desc": "Absorbe directo los ítems cuyo tipo ya está dentro.",
+
+  "upgrade.pocket-shulkers.dispenser": "Mejora: Dispenser",
+  "upgrade.pocket-shulkers.dispenser.desc": "Rellena automáticamente tu mano al construir.",
+
+  "tooltip.pocket-shulkers.right_click_open": "Clic derecho en el inventario para abrir"
+}

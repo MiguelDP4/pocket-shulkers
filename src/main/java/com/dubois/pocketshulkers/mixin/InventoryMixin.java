@@ -1,0 +1,116 @@
+package com.dubois.pocketshulkers.mixin;
+
+import com.dubois.pocketshulkers.upgrade.ShulkerUpgrade;
+import com.dubois.pocketshulkers.util.ShulkerHelper;
+import net.minecraft.core.NonNullList;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@Mixin(Inventory.class)
+public abstract class InventoryMixin {
+	@Shadow
+	@Final
+	private NonNullList<ItemStack> items;
+
+	@Shadow
+	@Final
+	public Player player;
+
+	@Shadow
+	public abstract void setChanged();
+
+	@Inject(method = "add(ILnet/minecraft/world/item/ItemStack;)Z", at = @At("HEAD"), cancellable = true)
+	private void pocketshulkers$handleVacuumShulkerPickup(int slot, ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
+		// Only intercept automatic inventory insertion (slot == -1) for items that can fit inside a shulker
+		if (slot != -1 || !ShulkerHelper.canFitInsideShulker(stack)) {
+			return;
+		}
+
+		boolean anyInserted = false;
+		boolean hasVacuumShulker = false;
+		int invSize = this.items.size();
+
+		// 1. Filtered Vacuum Shulker Boxes:
+		// If a Filtered Vacuum Shulker already contains this item type, items always go straight into it first.
+		for (int i = 0; i < invSize && !stack.isEmpty(); i++) {
+			ItemStack candidate = this.items.get(i);
+			ShulkerUpgrade upgrade = ShulkerHelper.getUpgrade(candidate);
+			if (upgrade == ShulkerUpgrade.FILTERED_VACUUM) {
+				if (ShulkerHelper.containsMatchingItem(candidate, stack)) {
+					if (ShulkerHelper.insertIntoShulker(candidate, stack, false)) {
+						anyInserted = true;
+						ShulkerHelper.syncPlayerSlot(this.player, i, candidate);
+					}
+				}
+			} else if (upgrade == ShulkerUpgrade.VACUUM) {
+				hasVacuumShulker = true;
+			}
+		}
+
+		if (stack.isEmpty()) {
+			this.setChanged();
+			cir.setReturnValue(true);
+			return;
+		}
+
+		// If the player has no Vacuum Shulker Boxes, let vanilla Inventory.add handle the remainder
+		if (!hasVacuumShulker) {
+			if (anyInserted) {
+				this.setChanged();
+			}
+			return;
+		}
+
+		// 2. Vacuum Shulker Boxes — exact inventory slot order (0..35):
+		// Pass A: Merge into existing partial stacks in slot order (both normal slots and Vacuum Shulkers)
+		int maxStack = stack.getMaxStackSize();
+		for (int i = 0; i < invSize && !stack.isEmpty(); i++) {
+			ItemStack slotStack = this.items.get(i);
+			if (slotStack.isEmpty()) {
+				continue;
+			}
+			ShulkerUpgrade upgrade = ShulkerHelper.getUpgrade(slotStack);
+			if (upgrade == ShulkerUpgrade.VACUUM) {
+				if (ShulkerHelper.insertIntoShulker(slotStack, stack, true)) {
+					anyInserted = true;
+					ShulkerHelper.syncPlayerSlot(this.player, i, slotStack);
+				}
+			} else if (ItemStack.isSameItemSameComponents(slotStack, stack) && slotStack.getCount() < maxStack) {
+				int toMove = Math.min(stack.getCount(), maxStack - slotStack.getCount());
+				if (toMove > 0) {
+					slotStack.grow(toMove);
+					stack.shrink(toMove);
+					anyInserted = true;
+				}
+			}
+		}
+
+		// Pass B: Fill empty slots OR Vacuum Shulker Boxes in strict slot order (0 -> 35).
+		// Empty slots before a Vacuum Shulker fill first; once the Vacuum Shulker's slot is reached, it absorbs items.
+		for (int i = 0; i < invSize && !stack.isEmpty(); i++) {
+			ItemStack slotStack = this.items.get(i);
+			if (slotStack.isEmpty()) {
+				int toMove = Math.min(stack.getCount(), maxStack);
+				this.items.set(i, stack.split(toMove));
+				anyInserted = true;
+			} else if (ShulkerHelper.getUpgrade(slotStack) == ShulkerUpgrade.VACUUM) {
+				if (ShulkerHelper.insertIntoShulker(slotStack, stack, false)) {
+					anyInserted = true;
+					ShulkerHelper.syncPlayerSlot(this.player, i, slotStack);
+				}
+			}
+		}
+
+		if (anyInserted) {
+			this.setChanged();
+		}
+		cir.setReturnValue(anyInserted || stack.isEmpty());
+	}
+}
