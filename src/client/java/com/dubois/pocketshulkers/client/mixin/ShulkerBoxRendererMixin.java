@@ -44,11 +44,12 @@ public abstract class ShulkerBoxRendererMixin {
 		if (upgrade == null) {
 			return;
 		}
+		int effectiveLight = (upgrade == ShulkerUpgrade.FILTERED_VACUUM) ? 0x00F000F0 : state.lightCoords;
 		poseStack.pushPose();
 		poseStack.translate(0.5f, 0.5f, 0.5f);
 		poseStack.scale(1.018f, 1.018f, 1.018f);
 		poseStack.translate(-0.5f, -0.5f, -0.5f);
-		this.submit(poseStack, collector, state.lightCoords, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY,
+		this.submit(poseStack, collector, effectiveLight, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY,
 				state.direction, state.progress, null, ShulkerTrimSpecialRenderer.getTrimSprite(upgrade), 0);
 		poseStack.popPose();
 	}
