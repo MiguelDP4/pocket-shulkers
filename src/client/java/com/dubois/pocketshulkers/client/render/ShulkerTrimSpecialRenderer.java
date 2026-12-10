@@ -44,10 +44,12 @@ public final class ShulkerTrimSpecialRenderer implements NoDataSpecialModelRende
 
 	@Override
 	public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, int overlay, boolean hasFoil, int outlineColor) {
+		// In ShulkerBoxModel local space (after modelTransform), X/Z span [-0.5, 0.5] and Y spans [0.5, 1.5].
+		// Scaling around the true cube center (0.0, 1.0, 0.0) offsets all 6 faces symmetrically outward.
 		poseStack.pushPose();
-		poseStack.translate(0.5f, 0.5f, 0.5f);
+		poseStack.translate(0.0f, 1.0f, 0.0f);
 		poseStack.scale(1.018f, 1.018f, 1.018f);
-		poseStack.translate(-0.5f, -0.5f, -0.5f);
+		poseStack.translate(0.0f, -1.0f, 0.0f);
 		this.shulkerBoxRenderer.submit(poseStack, collector, light, overlay, this.openness, null, this.trimSprite, outlineColor);
 		poseStack.popPose();
 	}
