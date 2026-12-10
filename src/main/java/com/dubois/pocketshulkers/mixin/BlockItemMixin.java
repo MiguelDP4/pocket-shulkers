@@ -2,6 +2,7 @@ package com.dubois.pocketshulkers.mixin;
 
 import com.dubois.pocketshulkers.upgrade.ShulkerUpgrade;
 import com.dubois.pocketshulkers.util.ShulkerHelper;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -65,7 +66,12 @@ public abstract class BlockItemMixin {
 			if (!refilled.isEmpty()) {
 				player.setItemInHand(hand, refilled);
 				inv.setChanged();
+				int handSlot = (hand == InteractionHand.MAIN_HAND) ? inv.getSelectedSlot() : Inventory.SLOT_OFFHAND;
 				ShulkerHelper.syncPlayerSlot(player, i, candidate);
+				ShulkerHelper.syncPlayerSlot(player, handSlot, refilled);
+				if (player instanceof ServerPlayer serverPlayer) {
+					serverPlayer.inventoryMenu.broadcastChanges();
+				}
 				player.level().playSound(
 						null,
 						player.blockPosition(),
