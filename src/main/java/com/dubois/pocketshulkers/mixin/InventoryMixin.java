@@ -4,6 +4,8 @@ import com.dubois.pocketshulkers.config.PocketShulkersConfig;
 import com.dubois.pocketshulkers.upgrade.ShulkerUpgrade;
 import com.dubois.pocketshulkers.util.ShulkerHelper;
 import net.minecraft.core.NonNullList;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -40,6 +42,8 @@ public abstract class InventoryMixin {
 		}
 
 		boolean anyInserted = false;
+		boolean filteredAbsorbed = false;
+		boolean vacuumAbsorbed = false;
 		boolean hasVacuumShulker = false;
 		int invSize = this.items.size();
 
@@ -52,6 +56,7 @@ public abstract class InventoryMixin {
 				if (ShulkerHelper.containsMatchingItem(candidate, stack)) {
 					if (ShulkerHelper.insertIntoShulker(candidate, stack, false)) {
 						anyInserted = true;
+						filteredAbsorbed = true;
 						ShulkerHelper.syncPlayerSlot(this.player, i, candidate);
 					}
 				}
@@ -62,6 +67,7 @@ public abstract class InventoryMixin {
 
 		if (stack.isEmpty()) {
 			this.setChanged();
+			pocketshulkers$playAbsorbSound(filteredAbsorbed, vacuumAbsorbed);
 			cir.setReturnValue(true);
 			return;
 		}
@@ -70,6 +76,7 @@ public abstract class InventoryMixin {
 		if (!hasVacuumShulker) {
 			if (anyInserted) {
 				this.setChanged();
+				pocketshulkers$playAbsorbSound(filteredAbsorbed, vacuumAbsorbed);
 			}
 			return;
 		}
@@ -86,6 +93,7 @@ public abstract class InventoryMixin {
 			if (upgrade == ShulkerUpgrade.VACUUM) {
 				if (ShulkerHelper.insertIntoShulker(slotStack, stack, true)) {
 					anyInserted = true;
+					vacuumAbsorbed = true;
 					ShulkerHelper.syncPlayerSlot(this.player, i, slotStack);
 				}
 			} else if (ItemStack.isSameItemSameComponents(slotStack, stack) && slotStack.getCount() < maxStack) {
@@ -109,6 +117,7 @@ public abstract class InventoryMixin {
 			} else if (ShulkerHelper.getUpgrade(slotStack) == ShulkerUpgrade.VACUUM) {
 				if (ShulkerHelper.insertIntoShulker(slotStack, stack, false)) {
 					anyInserted = true;
+					vacuumAbsorbed = true;
 					ShulkerHelper.syncPlayerSlot(this.player, i, slotStack);
 				}
 			}
@@ -116,7 +125,39 @@ public abstract class InventoryMixin {
 
 		if (anyInserted) {
 			this.setChanged();
+			pocketshulkers$playAbsorbSound(filteredAbsorbed, vacuumAbsorbed);
 		}
 		cir.setReturnValue(anyInserted || stack.isEmpty());
+	}
+
+	private void pocketshulkers$playAbsorbSound(boolean filteredAbsorbed, boolean vacuumAbsorbed) {
+		if (this.player == null || this.player.level().isClientSide()) {
+			return;
+		}
+		if (filteredAbsorbed) {
+			// +25% higher pitch than Vacuum (1.45 * 1.25 = 1.8125, cleanly within Minecraft's [0.5, 2.0] clamp)
+			this.player.level().playSound(
+					null,
+					this.player.getX(),
+					this.player.getY(),
+					this.player.getZ(),
+					SoundEvents.ITEM_PICKUP,
+					SoundSource.PLAYERS,
+					0.38f,
+					1.8125f
+			);
+		} else if (vacuumAbsorbed) {
+			// +25% higher pitch than standard item pickup
+			this.player.level().playSound(
+					null,
+					this.player.getX(),
+					this.player.getY(),
+					this.player.getZ(),
+					SoundEvents.ITEM_PICKUP,
+					SoundSource.PLAYERS,
+					0.38f,
+					1.45f
+			);
+		}
 	}
 }
