@@ -1,5 +1,6 @@
 package com.dubois.pocketshulkers.mixin;
 
+import com.dubois.pocketshulkers.config.PocketShulkersConfig;
 import com.dubois.pocketshulkers.upgrade.ShulkerUpgrade;
 import com.dubois.pocketshulkers.util.ShulkerHelper;
 import net.minecraft.core.NonNullList;
@@ -33,6 +34,11 @@ public abstract class InventoryMixin {
 			return;
 		}
 
+		PocketShulkersConfig cfg = PocketShulkersConfig.get();
+		if (!cfg.enableVacuumUpgrade && !cfg.enableFilteredVacuumUpgrade) {
+			return;
+		}
+
 		boolean anyInserted = false;
 		boolean hasVacuumShulker = false;
 		int invSize = this.items.size();
@@ -42,14 +48,14 @@ public abstract class InventoryMixin {
 		for (int i = 0; i < invSize && !stack.isEmpty(); i++) {
 			ItemStack candidate = this.items.get(i);
 			ShulkerUpgrade upgrade = ShulkerHelper.getUpgrade(candidate);
-			if (upgrade == ShulkerUpgrade.FILTERED_VACUUM) {
+			if (upgrade == ShulkerUpgrade.FILTERED_VACUUM && cfg.enableFilteredVacuumUpgrade) {
 				if (ShulkerHelper.containsMatchingItem(candidate, stack)) {
 					if (ShulkerHelper.insertIntoShulker(candidate, stack, false)) {
 						anyInserted = true;
 						ShulkerHelper.syncPlayerSlot(this.player, i, candidate);
 					}
 				}
-			} else if (upgrade == ShulkerUpgrade.VACUUM) {
+			} else if (upgrade == ShulkerUpgrade.VACUUM && cfg.enableVacuumUpgrade) {
 				hasVacuumShulker = true;
 			}
 		}

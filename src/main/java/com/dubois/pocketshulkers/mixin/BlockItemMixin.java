@@ -1,5 +1,6 @@
 package com.dubois.pocketshulkers.mixin;
 
+import com.dubois.pocketshulkers.config.PocketShulkersConfig;
 import com.dubois.pocketshulkers.upgrade.ShulkerUpgrade;
 import com.dubois.pocketshulkers.util.ShulkerHelper;
 import net.minecraft.server.level.ServerPlayer;
@@ -41,7 +42,10 @@ public abstract class BlockItemMixin {
 		ItemStack template = PLACED_TEMPLATE.get();
 		PLACED_TEMPLATE.remove();
 
-		if (template == null || template.isEmpty() || !cir.getReturnValue().consumesAction()) {
+		if (!PocketShulkersConfig.get().enableDispenserUpgrade
+				|| template == null
+				|| template.isEmpty()
+				|| !cir.getReturnValue().consumesAction()) {
 			return;
 		}
 

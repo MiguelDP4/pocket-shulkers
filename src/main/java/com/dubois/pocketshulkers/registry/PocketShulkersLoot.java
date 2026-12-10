@@ -1,5 +1,6 @@
 package com.dubois.pocketshulkers.registry;
 
+import com.dubois.pocketshulkers.config.PocketShulkersConfig;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -16,12 +17,31 @@ public final class PocketShulkersLoot {
 				return;
 			}
 			if (BuiltInLootTables.END_CITY_TREASURE.equals(key)) {
-				// ~22% chance per End City chest to contain one of the 3 Shulker Smithing Templates
+				PocketShulkersConfig cfg = PocketShulkersConfig.get();
+				if (cfg.endCityTemplateChance <= 0.0f) {
+					return;
+				}
+				int totalWeight = Math.max(0, cfg.vacuumWeight)
+						+ Math.max(0, cfg.filteredVacuumWeight)
+						+ Math.max(0, cfg.dispenserWeight);
+				if (totalWeight <= 0) {
+					return;
+				}
+
 				LootPool.Builder pool = LootPool.lootPool()
-						.when(LootItemRandomChanceCondition.randomChance(0.22f))
-						.add(LootItem.lootTableItem(PocketShulkersItems.VACUUM_SHULKER_SMITHING_TEMPLATE).setWeight(1))
-						.add(LootItem.lootTableItem(PocketShulkersItems.FILTERED_VACUUM_SHULKER_SMITHING_TEMPLATE).setWeight(1))
-						.add(LootItem.lootTableItem(PocketShulkersItems.DISPENSER_SHULKER_SMITHING_TEMPLATE).setWeight(1));
+						.when(LootItemRandomChanceCondition.randomChance(cfg.endCityTemplateChance));
+				if (cfg.vacuumWeight > 0) {
+					pool.add(LootItem.lootTableItem(PocketShulkersItems.VACUUM_SHULKER_SMITHING_TEMPLATE)
+							.setWeight(cfg.vacuumWeight));
+				}
+				if (cfg.filteredVacuumWeight > 0) {
+					pool.add(LootItem.lootTableItem(PocketShulkersItems.FILTERED_VACUUM_SHULKER_SMITHING_TEMPLATE)
+							.setWeight(cfg.filteredVacuumWeight));
+				}
+				if (cfg.dispenserWeight > 0) {
+					pool.add(LootItem.lootTableItem(PocketShulkersItems.DISPENSER_SHULKER_SMITHING_TEMPLATE)
+							.setWeight(cfg.dispenserWeight));
+				}
 				tableBuilder.withPool(pool);
 			}
 		});

@@ -21,6 +21,9 @@
 		],
 		"client": [
 			"com.dubois.pocketshulkers.client.PocketShulkersClient"
+		],
+		"modmenu": [
+			"com.dubois.pocketshulkers.client.ModMenuIntegration"
 		]
 	},
 	"mixins": [

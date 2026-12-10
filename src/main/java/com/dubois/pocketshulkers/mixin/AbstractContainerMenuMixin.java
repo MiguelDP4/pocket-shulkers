@@ -1,5 +1,6 @@
 package com.dubois.pocketshulkers.mixin;
 
+import com.dubois.pocketshulkers.config.PocketShulkersConfig;
 import com.dubois.pocketshulkers.menu.PocketShulkerMenu;
 import com.dubois.pocketshulkers.util.ShulkerHelper;
 import net.minecraft.core.NonNullList;
@@ -28,7 +29,10 @@ public abstract class AbstractContainerMenuMixin {
 	@Inject(method = "clicked", at = @At("HEAD"), cancellable = true)
 	private void pocketshulkers$openShulkerOnRightClick(int slotId, int button, ContainerInput input, Player player, CallbackInfo ci) {
 		// Right-click (button == 1) with empty cursor on a Shulker Box in the player's inventory
-		if (input != ContainerInput.PICKUP || button != 1 || !this.getCarried().isEmpty()) {
+		if (!PocketShulkersConfig.get().allowRightClickOpen
+				|| input != ContainerInput.PICKUP
+				|| button != 1
+				|| !this.getCarried().isEmpty()) {
 			return;
 		}
 		if (slotId < 0 || slotId >= this.slots.size()) {

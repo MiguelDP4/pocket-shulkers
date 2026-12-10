@@ -24,5 +24,24 @@
   "upgrade.pocket-shulkers.dispenser": "Upgrade: Dispenser",
   "upgrade.pocket-shulkers.dispenser.desc": "Auto-refills your hand when placing blocks.",
 
-  "tooltip.pocket-shulkers.right_click_open": "Right-click in inventory to open"
+  "tooltip.pocket-shulkers.right_click_open": "Right-click in inventory to open",
+
+  "screen.pocket-shulkers.title": "Pocket Shulkers — Configuration",
+  "screen.pocket-shulkers.section.features": "Features",
+  "screen.pocket-shulkers.section.loot": "End City Loot (run /reload to apply in-world)",
+  "screen.pocket-shulkers.option.right_click_open": "Right-click Shulkers in inventory",
+  "screen.pocket-shulkers.option.enable_vacuum": "Enable Vacuum Shulker Box",
+  "screen.pocket-shulkers.option.enable_filtered_vacuum": "Enable Filtered Vacuum Shulker Box",
+  "screen.pocket-shulkers.option.enable_dispenser": "Enable Dispenser Shulker Box",
+  "screen.pocket-shulkers.option.end_city_chance": "End City chest template chance (%)",
+  "screen.pocket-shulkers.option.vacuum_weight": "Vacuum Template loot weight",
+  "screen.pocket-shulkers.option.filtered_vacuum_weight": "Filtered Vacuum Template loot weight",
+  "screen.pocket-shulkers.option.dispenser_weight": "Dispenser Template loot weight",
+  "screen.pocket-shulkers.button.reset": "Reset",
+  "screen.pocket-shulkers.button.open_json": "Open JSON",
+  "screen.pocket-shulkers.button.cancel": "Cancel",
+  "screen.pocket-shulkers.button.save": "Save & Apply",
+  "screen.pocket-shulkers.button.on": "ON",
+  "screen.pocket-shulkers.button.off": "OFF",
+  "screen.pocket-shulkers.status.reset": "Defaults restored (click Save & Apply to confirm)"
 }

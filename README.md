@@ -44,11 +44,29 @@
 
 ---
 
+## Configuration (`config/pocket-shulkers.json`)
+
+Configurable directly in-game via **Mod Menu** (zero extra dependencies) or on a dedicated server via `config/pocket-shulkers.json` (run `/reload` to apply loot changes live):
+
+```json
+{
+  "allowRightClickOpen": true,
+  "enableVacuumUpgrade": true,
+  "enableFilteredVacuumUpgrade": true,
+  "enableDispenserUpgrade": true,
+  "endCityTemplateChance": 0.22,
+  "vacuumWeight": 1,
+  "filteredVacuumWeight": 1,
+  "dispenserWeight": 1
+}
+```
+
 ## Requirements
 
 - **Minecraft:** `26.4`
 - **Mod Loader:** Fabric Loader `>= 0.20.1`
 - **Required:** [Fabric API](https://modrinth.com/mod/fabric-api)
+- **Optional:** [Mod Menu](https://modrinth.com/mod/modmenu) (for in-game configuration)
 
 ## License
 

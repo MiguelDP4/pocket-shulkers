@@ -24,5 +24,24 @@
   "upgrade.pocket-shulkers.dispenser": "Mejora: Dispenser",
   "upgrade.pocket-shulkers.dispenser.desc": "Rellena automáticamente tu mano al construir.",
 
-  "tooltip.pocket-shulkers.right_click_open": "Clic derecho en el inventario para abrir"
+  "tooltip.pocket-shulkers.right_click_open": "Clic derecho en el inventario para abrir",
+
+  "screen.pocket-shulkers.title": "Pocket Shulkers — Configuración",
+  "screen.pocket-shulkers.section.features": "Funciones",
+  "screen.pocket-shulkers.section.loot": "Loot de End City (usa /reload para aplicar en el mundo)",
+  "screen.pocket-shulkers.option.right_click_open": "Abrir Shulkers con clic derecho",
+  "screen.pocket-shulkers.option.enable_vacuum": "Activar Vacuum Shulker Box",
+  "screen.pocket-shulkers.option.enable_filtered_vacuum": "Activar Filtered Vacuum Shulker Box",
+  "screen.pocket-shulkers.option.enable_dispenser": "Activar Dispenser Shulker Box",
+  "screen.pocket-shulkers.option.end_city_chance": "Probabilidad en cofres de End City (%)",
+  "screen.pocket-shulkers.option.vacuum_weight": "Peso de loot: Vacuum Template",
+  "screen.pocket-shulkers.option.filtered_vacuum_weight": "Peso de loot: Filtered Vacuum Template",
+  "screen.pocket-shulkers.option.dispenser_weight": "Peso de loot: Dispenser Template",
+  "screen.pocket-shulkers.button.reset": "Restablecer",
+  "screen.pocket-shulkers.button.open_json": "Abrir JSON",
+  "screen.pocket-shulkers.button.cancel": "Cancelar",
+  "screen.pocket-shulkers.button.save": "Guardar y Aplicar",
+  "screen.pocket-shulkers.button.on": "ON",
+  "screen.pocket-shulkers.button.off": "OFF",
+  "screen.pocket-shulkers.status.reset": "Valores restablecidos (pulsa Guardar para confirmar)"
 }
